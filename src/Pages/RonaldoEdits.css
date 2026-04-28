@@ -1,0 +1,158 @@
+/* ============================================================
+   RonaldoEdits.css  →  src/Pages/RonaldoEdits.css
+   ============================================================ */
+ 
+/* ── Page Container ── */
+.ronaldo-page {
+  min-height: 100vh;
+  padding: 40px 36px;
+  background: radial-gradient(ellipse at top, #0d1117 0%, #020617 60%, #000 100%);
+  color: #fff;
+  position: relative;
+  overflow-x: hidden;
+}
+ 
+/* Red/orange accent beam at very top */
+.ronaldo-page::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #ef4444, #ff8800, #ef4444, transparent);
+  background-size: 400px 100%;
+  animation: shimmer 3s linear infinite;
+}
+ 
+/* ── Page Title ── */
+.ronaldo-page h1 {
+  text-align: center;
+  margin-bottom: 40px;
+  font-size: 48px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  position: relative;
+ 
+  background: linear-gradient(90deg, #fff 10%, #ef4444 40%, #ff8800 60%, #fff 90%);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+ 
+  animation: gradientShift 5s ease infinite, fadeUp 0.8s ease both;
+}
+ 
+/* Orbiting football emoji */
+.ronaldo-page h1::after {
+  content: "⚽";
+  position: absolute;
+  top: -12px; left: 50%;
+  font-size: 22px;
+  -webkit-text-fill-color: initial;
+  animation: orbit 3s linear infinite;
+}
+ 
+/* ── Video Grid ── */
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+ 
+/* ── Video Cards ── */
+.video-grid video {
+  width: 100%;
+  height: 220px;
+  border-radius: 20px;
+  object-fit: cover;
+  display: block;
+ 
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow:
+    0 16px 48px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(239, 68, 68, 0.12);
+ 
+  filter: brightness(0.88) contrast(1.1) saturate(1.1);
+ 
+  transition:
+    transform 0.38s cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 0.38s cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 0.38s ease,
+    filter 0.38s ease;
+ 
+  animation: cardPop 0.7s ease both;
+}
+.video-grid video:nth-child(1) { animation-delay: 0.10s; }
+.video-grid video:nth-child(2) { animation-delay: 0.20s; }
+.video-grid video:nth-child(3) { animation-delay: 0.30s; }
+.video-grid video:nth-child(4) { animation-delay: 0.40s; }
+ 
+.video-grid video:hover {
+  transform: translateY(-14px) scale(1.03);
+  box-shadow:
+    0 40px 80px rgba(0, 0, 0, 0.85),
+    0 0 0 2px rgba(239, 68, 68, 0.5),
+    0 0 60px rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.40);
+  filter: brightness(1.05) contrast(1.05) saturate(1.25);
+}
+ 
+/* Optional: video wrapper with data-label support */
+.video-wrapper {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  animation: cardPop 0.7s ease both;
+}
+.video-wrapper video {
+  width: 100%; height: 220px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.38s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.video-wrapper:hover video { transform: scale(1.04); }
+.video-wrapper::after {
+  content: attr(data-label);
+  position: absolute;
+  bottom: 14px; left: 14px;
+  font-size: 13px; font-weight: 700;
+  color: rgba(255,255,255,0.85);
+  background: rgba(0,0,0,0.55);
+  padding: 5px 12px;
+  border-radius: 20px;
+  backdrop-filter: blur(8px);
+  letter-spacing: 0.5px;
+  pointer-events: none;
+}
+ 
+/* ── Keyframes (local) ── */
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position:  400px 0; }
+}
+@keyframes gradientShift {
+  0%   { background-position: 0%   50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0%   50%; }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes cardPop {
+  0%   { opacity: 0; transform: scale(0.85) translateY(30px); }
+  70%  { transform: scale(1.03) translateY(-4px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes orbit {
+  from { transform: rotate(0deg)   translateX(18px) rotate(0deg); }
+  to   { transform: rotate(360deg) translateX(18px) rotate(-360deg); }
+}
+ 
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .ronaldo-page { padding: 20px 16px; }
+  .ronaldo-page h1 { font-size: 30px; }
+  .video-grid video,
+  .video-wrapper video { height: 180px; }
+}

@@ -1,0 +1,195 @@
+/* ============================================================
+   Landingp.css  →  src/Pages/Landingp.css
+   ============================================================ */
+ 
+/* ── Product Grid Page ── */
+.Product {
+  min-height: 100vh;
+  padding: 60px 40px;
+ 
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 36px;
+ 
+  background: linear-gradient(-45deg, #0f172a, #1a1a2e, #16213e, #0f3460);
+  background-size: 400% 400%;
+  animation: gradientShift 14s ease infinite;
+  position: relative;
+  overflow: hidden;
+}
+ 
+/* Star twinkle overlay */
+.Product::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 10% 15%, rgba(255,255,255,0.25) 0%, transparent 100%),
+    radial-gradient(1px   1px   at 30% 70%, rgba(255,255,255,0.20) 0%, transparent 100%),
+    radial-gradient(2px   2px   at 60% 30%, rgba(255,255,255,0.15) 0%, transparent 100%),
+    radial-gradient(1px   1px   at 80% 80%, rgba(255,255,255,0.20) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 50% 50%, rgba(255,255,255,0.10) 0%, transparent 100%);
+  pointer-events: none;
+  animation: twinkle 4s ease-in-out infinite alternate;
+}
+ 
+/* ── Product Card ── */
+.card {
+  background: linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 26px;
+  padding: 20px;
+  text-align: center;
+ 
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+ 
+  position: relative;
+  overflow: hidden;
+ 
+  transition:
+    transform 0.38s cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 0.38s cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 0.38s ease;
+ 
+  animation: cardPop 0.7s ease both;
+}
+ 
+/* Staggered card entrance */
+.card:nth-child(1) { animation-delay: 0.05s; }
+.card:nth-child(2) { animation-delay: 0.12s; }
+.card:nth-child(3) { animation-delay: 0.19s; }
+.card:nth-child(4) { animation-delay: 0.26s; }
+.card:nth-child(5) { animation-delay: 0.33s; }
+.card:nth-child(6) { animation-delay: 0.40s; }
+ 
+/* Hover lift */
+.card:hover {
+  transform: translateY(-16px) scale(1.04);
+  box-shadow:
+    0 40px 80px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(255, 152, 0, 0.35),
+    0 0 60px rgba(255, 152, 0, 0.10);
+  border-color: rgba(255, 152, 0, 0.40);
+}
+ 
+/* Product image */
+.card img {
+  width: 100%; height: 220px;
+  object-fit: cover;
+  border-radius: 18px;
+  transition: transform 0.55s ease, filter 0.45s ease;
+  filter: brightness(0.9) saturate(1.1);
+}
+.card:hover img {
+  transform: scale(1.08);
+  filter: brightness(1.05) saturate(1.25);
+}
+ 
+/* Title */
+.card h3 {
+  margin: 18px 0 10px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+}
+ 
+/* Price — gradient text */
+.card p {
+  font-size: 20px;
+  font-weight: 800;
+  background: linear-gradient(90deg, #ff9800, #ff5722);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 20px;
+}
+ 
+/* Add to Cart button */
+.card button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #ff9800, #ff5722);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(255, 152, 0, 0.5);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 35px rgba(255, 87, 34, 0.65);
+  animation: pulseRing 1s ease;
+}
+.card button:active { transform: scale(0.95); }
+ 
+/* Animated glow border on hover */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 26px;
+  padding: 2px;
+  background: linear-gradient(135deg, #ff9800, #667eea, #ff5722);
+  background-size: 300% 300%;
+  animation: gradientShift 4s ease infinite;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.card:hover::before { opacity: 1; }
+ 
+/* Shimmer sweep */
+.card::after {
+  content: "";
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+  transform: skewX(-15deg);
+  transition: left 0.6s ease;
+  pointer-events: none;
+}
+.card:hover::after { left: 150%; }
+ 
+/* ── Keyframes (local) ── */
+@keyframes gradientShift {
+  0%   { background-position: 0%   50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0%   50%; }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.1; transform: scale(0.8); }
+  50%       { opacity: 0.9; transform: scale(1.2); }
+}
+@keyframes cardPop {
+  0%   { opacity: 0; transform: scale(0.85) translateY(30px); }
+  70%  { transform: scale(1.03) translateY(-4px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes pulseRing {
+  0%   { box-shadow: 0 0 0 0 rgba(255, 152, 0, 0.55); }
+  70%  { box-shadow: 0 0 0 14px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+ 
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .Product { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .Product { padding: 25px 15px; grid-template-columns: 1fr; }
+  .card img { height: 180px; }
+}

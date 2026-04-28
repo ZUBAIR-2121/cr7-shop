@@ -1,0 +1,123 @@
+/* ============================================================
+   App.css — Global Resets, CSS Variables, Keyframes, App Base
+   ============================================================ */
+ 
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+ 
+:root {
+  --primary:      #ff9800;
+  --secondary:    #ff5722;
+  --accent:       #764ba2;
+  --accent2:      #667eea;
+  --dark:         #0f172a;
+  --glass:        rgba(255, 255, 255, 0.10);
+  --white:        #ffffff;
+  --text-muted:   #94a3b8;
+  --glow-orange:  rgba(255, 152, 0, 0.55);
+  --radius-xl:    24px;
+  --radius-pill:  50px;
+  --transition:   0.38s cubic-bezier(0.23, 1, 0.32, 1);
+}
+ 
+html { scroll-behavior: smooth; }
+ 
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+ 
+/* ── Global Keyframes (shared across all pages) ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-10px); }
+}
+@keyframes pulseRing {
+  0%   { box-shadow: 0 0 0 0 var(--glow-orange); }
+  70%  { box-shadow: 0 0 0 14px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position:  400px 0; }
+}
+@keyframes gradientShift {
+  0%   { background-position: 0%   50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0%   50%; }
+}
+@keyframes cardPop {
+  0%   { opacity: 0; transform: scale(0.85) translateY(30px); }
+  70%  { transform: scale(1.03) translateY(-4px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes neonFlicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+    text-shadow:
+      0 0 7px #fff, 0 0 14px #fff,
+      0 0 28px var(--primary), 0 0 56px var(--primary);
+  }
+  20%, 24%, 55% { text-shadow: none; }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.1; transform: scale(0.8); }
+  50%       { opacity: 0.9; transform: scale(1.2); }
+}
+@keyframes orbit {
+  from { transform: rotate(0deg)   translateX(18px) rotate(0deg); }
+  to   { transform: rotate(360deg) translateX(18px) rotate(-360deg); }
+}
+@keyframes App-logo-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes slideFade {
+  from { opacity: 0; transform: translateY(30px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0)    scale(1); }
+}
+ 
+/* ── App Component ── */
+.App { text-align: center; }
+ 
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+  filter: drop-shadow(0 0 18px var(--primary));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo { animation: App-logo-spin 20s linear infinite; }
+}
+ 
+.App-header {
+  background: linear-gradient(-45deg, #0f172a, #1e1b4b, #1a1035, #0d1117);
+  background-size: 400% 400%;
+  animation: gradientShift 10s ease infinite;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: var(--white);
+}
+ 
+.App-link {
+  color: #61dafb;
+  text-decoration: none;
+  position: relative;
+}
+.App-link::after {
+  content: "";
+  position: absolute;
+  bottom: -2px; left: 0;
+  width: 0; height: 2px;
+  background: #61dafb;
+  transition: width var(--transition);
+}
+.App-link:hover::after { width: 100%; }

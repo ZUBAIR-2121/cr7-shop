@@ -1,0 +1,208 @@
+/* ============================================================
+   Cart.css  →  src/Pages/Cart.css
+   ============================================================ */
+ 
+/* ── Page Background ── */
+.cart {
+  padding: 50px 30px;
+  min-height: 100vh;
+  background: linear-gradient(-45deg, #0f172a, #1e1b4b, #1a2535, #101827);
+  background-size: 400% 400%;
+  animation: gradientShift 12s ease infinite;
+  position: relative;
+  overflow: hidden;
+}
+ 
+/* Glowing orbs in background */
+.cart::before,
+.cart::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(90px);
+  opacity: 0.18;
+}
+.cart::before {
+  width: 500px; height: 500px;
+  background: #764ba2;
+  top: -120px; left: -160px;
+  animation: float 8s ease-in-out infinite;
+}
+.cart::after {
+  width: 400px; height: 400px;
+  background: #ff9800;
+  bottom: -100px; right: -100px;
+  animation: float 7s ease-in-out infinite 2s;
+}
+ 
+/* ── Page Title ── */
+.cart h2 {
+  text-align: center;
+  font-size: 36px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 2px;
+  margin-bottom: 40px;
+  animation: fadeUp 0.7s ease both;
+  text-shadow: 0 0 30px rgba(255, 152, 0, 0.35);
+  position: relative;
+}
+.cart h2::after {
+  content: "";
+  display: block;
+  width: 60px; height: 4px;
+  background: linear-gradient(90deg, #ff9800, #ff5722);
+  border-radius: 4px;
+  margin: 10px auto 0;
+}
+ 
+/* ── Cart Item Card ── */
+.cart-item {
+  max-width: 760px;
+  margin: 20px auto;
+  padding: 20px 26px;
+ 
+  display: flex;
+  align-items: center;
+  gap: 22px;
+ 
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 22px;
+ 
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+ 
+  transition:
+    transform 0.38s cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 0.38s cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 0.38s ease;
+ 
+  animation: cardPop 0.6s ease both;
+}
+ 
+/* Staggered entrance */
+.cart-item:nth-child(1) { animation-delay: 0.05s; }
+.cart-item:nth-child(2) { animation-delay: 0.15s; }
+.cart-item:nth-child(3) { animation-delay: 0.25s; }
+.cart-item:nth-child(4) { animation-delay: 0.35s; }
+.cart-item:nth-child(5) { animation-delay: 0.45s; }
+ 
+/* Hover lift + glow */
+.cart-item:hover {
+  transform: translateY(-10px) scale(1.015);
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255, 152, 0, 0.30),
+    0 0 40px rgba(255, 152, 0, 0.10);
+  border-color: rgba(255, 152, 0, 0.35);
+}
+ 
+/* Product image */
+.cart-item img {
+  width: 88px; height: 88px;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  transition: transform 0.45s ease, box-shadow 0.45s ease;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+.cart-item:hover img {
+  transform: scale(1.12) rotate(-2deg);
+  box-shadow: 0 12px 30px rgba(255, 152, 0, 0.35);
+}
+ 
+/* Product name */
+.cart-item h4 {
+  flex: 1;
+  font-size: 17px;
+  font-weight: 600;
+  color: #fff;
+}
+ 
+/* Quantity badge */
+.cart-item span {
+  font-size: 20px;
+  font-weight: 800;
+  width: 36px;
+  text-align: center;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 4px 0;
+}
+ 
+/* +/- Buttons */
+.cart-item button {
+  width: 40px; height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff9800, #ff5722);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(255, 152, 0, 0.5);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.cart-item button:hover {
+  transform: scale(1.2) rotate(10deg);
+  box-shadow: 0 8px 25px rgba(255, 87, 34, 0.7);
+  animation: pulseRing 0.8s ease;
+}
+.cart-item button:active { transform: scale(0.9); }
+ 
+/* ── Total Box ── */
+.cart h3 {
+  max-width: 760px;
+  margin: 40px auto 0;
+  padding: 22px 28px;
+  text-align: right;
+  font-size: 24px;
+  font-weight: 700;
+  color: #fff;
+ 
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 152, 0, 0.25);
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+ 
+  animation: fadeUp 0.7s 0.3s ease both;
+}
+ 
+/* ── Keyframes (local copy) ── */
+@keyframes gradientShift {
+  0%   { background-position: 0%   50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0%   50%; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes cardPop {
+  0%   { opacity: 0; transform: scale(0.85) translateY(30px); }
+  70%  { transform: scale(1.03) translateY(-4px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes pulseRing {
+  0%   { box-shadow: 0 0 0 0 rgba(255, 152, 0, 0.55); }
+  70%  { box-shadow: 0 0 0 14px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+ 
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .cart-item { flex-direction: column; text-align: center; }
+  .cart-item h4 { margin: 10px 0; }
+}
